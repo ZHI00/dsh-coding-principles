@@ -45,6 +45,7 @@ test('registers the complete coding principles, counts injections and serves sta
   const first = (await run('gpt-6.1-terra')).sections[0].text;
   const second = (await run('openai/GPT-5', 'claude-sonnet')).sections[0].text;
   assert.match(first, /仅适用于软件开发任务/);
+  assert.match(first, /\n\n# AI 编程约束[^\n]*\n\n## 跟用户沟通时说大白话\n/);
   assert.ok(first.endsWith(principles));
   assert.equal(second, first);
   for (const model of ['deepseek-v4', 'claude-sonnet', 'not-gpt-5', 'openai/gptish', 'gpt-5/other', '']) {
